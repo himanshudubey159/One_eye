@@ -1,5 +1,12 @@
+# Computer Vision & Object Detection
 opencv-python>=4.8.0
 ultralytics>=8.0.0
+
+# Vision-Language Model Client (requires Ollama server running locally)
 ollama>=0.2.0
+
+# Voice Alerts (offline TTS)
 pyttsx3>=2.90
+
+# Image Processing for Tkinter UI
 Pillow>=10.0.0

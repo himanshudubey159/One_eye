@@ -1,15 +1,22 @@
-import sqlite3
+"""Thread-safe SQLite persistence for verified safety violations."""
+
 import datetime
+import sqlite3
 import threading
+from pathlib import Path
+
+from one_eye import config
+
 
 class Database:
-    def __init__(self, db_path="one_eye.db"):
-        self.db_path = db_path
+    def __init__(self, db_path=None):
+        self.db_path = Path(db_path) if db_path else config.DB_PATH
         self.lock = threading.Lock()
         self._init_db()
 
     def _init_db(self):
         with self.lock:
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
             conn = sqlite3.connect(self.db_path)
             cursor = conn.cursor()
             cursor.execute('''
@@ -43,7 +50,7 @@ class Database:
         with self.lock:
             conn = sqlite3.connect(self.db_path)
             cursor = conn.cursor()
-            cursor.execute('SELECT * FROM violations ORDER BY id DESC LIMIT ?', (limit,))
+            cursor.execute("SELECT * FROM violations ORDER BY id DESC LIMIT ?", (limit,))
             rows = cursor.fetchall()
             conn.close()
             return rows

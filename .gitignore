@@ -1,9 +1,25 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Model weights
+*.pt
+*.onnx
+*.engine
+
+# Local runtime data & databases
 *.db
 *.sqlite
 *.sqlite3
-*.pt
-*.onnx
+data/zones.json
+
+# Environment & IDE
 .env
 .vscode/
+.idea/
+.DS_Store

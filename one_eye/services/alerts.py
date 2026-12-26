@@ -1,6 +1,10 @@
-import pyttsx3
+"""Asynchronous text-to-speech alert notification service."""
+
 import queue
 import threading
+
+import pyttsx3
+
 
 class AlertSystem:
     def __init__(self):
@@ -10,8 +14,13 @@ class AlertSystem:
 
     def _tts_worker(self):
         # pyttsx3 needs to be initialized inside the thread that uses it
-        engine = pyttsx3.init()
-        engine.setProperty('rate', 150)
+        try:
+            engine = pyttsx3.init()
+            engine.setProperty("rate", 150)
+        except Exception as e:
+            print(f"[TTS Init Error] {e}")
+            return
+
         while True:
             try:
                 message = self.tts_queue.get()
@@ -28,7 +37,5 @@ class AlertSystem:
             prefix = "Critical alert! "
         elif severity == "HIGH_RISK":
             prefix = "Warning! "
-        
-        full_message = prefix + message
-        self.tts_queue.put(full_message)
-        
+
+        self.tts_queue.put(prefix + message)

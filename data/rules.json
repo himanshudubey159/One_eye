@@ -5,12 +5,5 @@
         "zone": "Zone A",
         "severity": "HIGH_RISK",
         "enabled": true
-    },
-    {
-        "name": "Clock",
-        "object": "person",
-        "zone": "near clock",
-        "severity": "HIGH_RISK",
-        "enabled": true
     }
 ]
